@@ -547,7 +547,7 @@
   ]},
 { "hdr": "7C0", "rax": "7C8", "cmd": {"21": "13"}, "freq": 1, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2017], "from": 2019 },
   "signals": [
-    {"id": "AVALONH_BAT_V", "path": "Battery", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Battery voltage"}
+    {"id": "AVALONH_BAT_V", "path": "Battery", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "volts" }, "name": "Battery voltage", "suggestedMetric": "starterBatteryVoltage"}
   ]},
 { "hdr": "7C0", "rax": "7C8", "cmd": {"21": "21"}, "freq": 0.25, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2017], "from": 2019 },
   "signals": [
@@ -585,7 +585,7 @@
   ]},
 { "hdr": "7C0", "rax": "7C8", "dbg": true, "cmd": {"22": "1022"}, "freq": 1,
   "signals": [
-    {"id": "AVALONH_FUEL_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 655.35, "div": 100, "nullmax": 655.35, "unit": "liters" }, "name": "Fuel level"}
+    {"id": "AVALONH_FUEL_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 655.35, "div": 100, "nullmax": 655.35, "unit": "liters" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7C4", "cmd": {"21": "43"}, "freq": 1, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2017], "from": 2019 },
   "signals": [
@@ -615,7 +615,7 @@
   ]},
 { "hdr": "7C4", "rax": "7CC", "cmd": {"21": "26"}, "freq": 1, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2017], "from": 2019 },
   "signals": [
-    {"id": "AVALONH_ECT", "path": "Engine", "fmt": { "len": 8, "max": 90.55, "min": 1.3, "mul": 89.25, "div": 255, "add": 1.3, "unit": "celsius" }, "name": "Engine coolant temperature"}
+    {"id": "AVALONH_ECT", "path": "Engine", "fmt": { "len": 8, "max": 90.55, "min": 1.3, "mul": 89.25, "div": 255, "add": 1.3, "unit": "celsius" }, "name": "Engine coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
   ]},
 { "hdr": "7C4", "rax": "7CC", "cmd": {"21": "29"}, "freq": 1, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2017], "from": 2019 },
   "signals": [
@@ -755,7 +755,7 @@
   ]},
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "1F05"}, "freq": 1,
   "signals": [
-    {"id": "AVALONH_COOL_T", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "nullmax": 215, "unit": "celsius" }, "name": "Coolant temperature"}
+    {"id": "AVALONH_COOL_T", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "nullmax": 215, "unit": "celsius" }, "name": "Coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
   ]},
 { "hdr": "7D2", "rax": "7DA", "fcm1": true, "dbg": true, "cmd": {"22": "1F0D"}, "freq": 0.25,
   "signals": [
@@ -783,19 +783,19 @@
   ]},
 { "hdr": "7D2", "rax": "7DA", "dbg": true, "cmd": {"22": "1F9A"}, "freq": 0.5,
   "signals": [
-    {"id": "AVALONH_HVBAT_V", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1023,                   "mul": 156.25, "div": 10000,               "unit": "volts" }, "name": "HV battery voltage"},
-    {"id": "AVALONH_HVBAT_C", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 3276.7, "min": -3276.8,                "div": 10,    "sign": true, "unit": "amps"  }, "name": "HV battery current"}
+    {"id": "AVALONH_HVBAT_V", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1023,                   "mul": 156.25, "div": 10000,               "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"},
+    {"id": "AVALONH_HVBAT_C", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 3276.7, "min": -3276.8,                "div": 10,    "sign": true, "unit": "amps"  }, "name": "HV battery current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"21": "01"}, "freq": 1, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2017], "from": 2019 },
   "signals": [
-    {"id": "AVALONH_CALCULATED_LOAD_7E0",      "path": "Engine",   "fmt": {            "len": 8,  "max": 100,                  "mul": 100, "div": 255,               "unit": "percent"           }, "name": "Calculated load"},
+    {"id": "AVALONH_CALCULATED_LOAD_7E0",      "path": "Engine",   "fmt": {            "len": 8,  "max": 100,                  "mul": 100, "div": 255,               "unit": "percent"           }, "name": "Calculated load",                   "suggestedMetric": "engineLoad"},
     {"id": "AVALONH_VEHICLE_LOAD",             "path": "Engine",   "fmt": {"bix": 8,   "len": 16, "max": 100,                  "mul": 100, "div": 65535,             "unit": "percent"           }, "name": "Vehicle load"},
     {"id": "AVALONH_MAF",                      "path": "Engine",   "fmt": {"bix": 24,  "len": 16, "max": 655.35,                           "div": 100,               "unit": "gramsPerSecond"    }, "name": "Mass air flow",                     "suggestedMetric": "massAirFlow"},
     {"id": "AVALONH_MAP",                      "path": "Engine",   "fmt": {"bix": 40,  "len": 8,  "max": 255,                                                        "unit": "kilopascal"        }, "name": "Manifold absolute pressure",        "suggestedMetric": "absoluteBoostPressure"},
     {"id": "AVALONH_INTAKE_AIR",               "path": "Engine",   "fmt": {"bix": 48,  "len": 8,  "max": 215,      "min": -40,                           "add": -40, "unit": "celsius"           }, "name": "Intake air",                        "suggestedMetric": "intakeAirTemperature"},
     {"id": "AVALONH_ATMOSPHERE_PRESSURE",      "path": "Engine",   "fmt": {"bix": 56,  "len": 8,  "max": 255,                                                        "unit": "kilopascal"        }, "name": "Atmosphere pressure"},
-    {"id": "AVALONH_COOLANT_TEMP",             "path": "Engine",   "fmt": {"bix": 64,  "len": 8,  "max": 215,      "min": -40,                           "add": -40, "unit": "celsius"           }, "name": "Coolant temp"},
-    {"id": "AVALONH_ENGINE_SPEED",             "path": "Movement", "fmt": {"bix": 72,  "len": 16, "max": 16383.75,                         "div": 4,                 "unit": "rpm"               }, "name": "Engine speed"},
+    {"id": "AVALONH_COOLANT_TEMP",             "path": "Engine",   "fmt": {"bix": 64,  "len": 8,  "max": 215,      "min": -40,                           "add": -40, "unit": "celsius"           }, "name": "Coolant temp",                      "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "AVALONH_ENGINE_SPEED",             "path": "Movement", "fmt": {"bix": 72,  "len": 16, "max": 16383.75,                         "div": 4,                 "unit": "rpm"               }, "name": "Engine speed",                      "suggestedMetric": "engineSpeed"},
     {"id": "AVALONH_VEHICLE_SPEED",            "path": "Movement", "fmt": {"bix": 88,  "len": 8,  "max": 255,                                                        "unit": "kilometersPerHour" }, "name": "Vehicle speed",                     "suggestedMetric": "speed"},
     {"id": "AVALONH_ENGINE_RUN_TIME",          "path": "Engine",   "fmt": {"bix": 96,  "len": 16, "max": 65535,                                                      "unit": "seconds"           }, "name": "Engine run time"},
     {"id": "AVALONH_THROTTLE_SENSOR_POSITION", "path": "Engine",   "fmt": {"bix": 112, "len": 8,  "max": 100,                  "mul": 100, "div": 255,               "unit": "percent"           }, "name": "Throttle sensor position"},
@@ -996,7 +996,7 @@
     {"id": "AVALONH_PREV_TRIP_DST",     "path": "Trips",        "fmt": {"bix": 40,  "len": 16, "max": 655.35,                         "div": 100,               "unit": "kilometers"   }, "name": "Previous trip distance"},
     {"id": "AVALONH_VVTOT",             "path": "Engine",       "fmt": {"bix": 56,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Variable valve timing oil temperature"},
     {"id": "AVALONH_PREV_TRIP_IAT",     "path": "Engine",       "fmt": {"bix": 64,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Intake air temperature, previous trip"},
-    {"id": "AVALONH_EOT_V3",            "path": "Engine",       "fmt": {"bix": 72,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Engine oil temperature"},
+    {"id": "AVALONH_EOT_V3",            "path": "Engine",       "fmt": {"bix": 72,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Engine oil temperature",                "suggestedMetric": "engineOilTemperature"},
     {"id": "AVALONH_PREV_TRIP_EOT",     "path": "Engine",       "fmt": {"bix": 80,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Engine oil temperature, previous trip"},
     {"id": "AVALONH_AC_AMB_T",          "path": "Climate",      "fmt": {"bix": 88,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Ambient temperature for A/C"},
     {"id": "AVALONH_PREV_TRIP_AMB_T",   "path": "Trips",        "fmt": {"bix": 96,  "len": 8,  "max": 215,    "min": -40,                           "add": -40, "unit": "celsius"      }, "name": "Ambient temperature, previous trip"},
@@ -1057,20 +1057,20 @@
   ]},
 { "hdr": "7E2", "rax": "7EA", "cmd": {"21": "01"}, "freq": 30, "filter": { "from": 2013, "to": 2018 }, "dbgfilter": { "to": 2013, "from": 2015 },
   "signals": [
-    {"id": "AVALONH_CALC_LOAD_7E2",      "path": "Engine",   "fmt": {            "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "Calculated load"},
+    {"id": "AVALONH_CALC_LOAD_7E2",      "path": "Engine",   "fmt": {            "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "Calculated load",                    "suggestedMetric": "engineLoad"},
     {"id": "AVALONH_MANIFOLD_AIR_P_7E2", "path": "Engine",   "fmt": {"bix": 8,   "len": 8,  "max": 255,                                                   "unit": "kilopascal"        }, "name": "Manifold air pressure"},
     {"id": "AVALONH_IAT_7E2",            "path": "Engine",   "fmt": {"bix": 16,  "len": 8,  "max": 215,   "min": -40,                         "add": -40, "unit": "celsius"           }, "name": "Intake air temperature",             "suggestedMetric": "intakeAirTemperature"},
     {"id": "AVALONH_AAT_7E2",            "path": "Engine",   "fmt": {"bix": 24,  "len": 8,  "max": 215,   "min": -40,                         "add": -40, "unit": "celsius"           }, "name": "Ambient temperature"},
     {"id": "AVALONH_ATMOSPHERE_P_7E2",   "path": "Engine",   "fmt": {"bix": 32,  "len": 8,  "max": 255,                                                   "unit": "kilopascal"        }, "name": "Atmosphere pressure"},
-    {"id": "AVALONH_ECT_7E2",            "path": "Engine",   "fmt": {"bix": 40,  "len": 8,  "max": 215,   "min": -40,                         "add": -40, "unit": "celsius"           }, "name": "Engine coolant temperature"},
-    {"id": "AVALONH_RPM_7E2",            "path": "Movement", "fmt": {"bix": 48,  "len": 16, "max": 16383,                        "div": 4,                "unit": "rpm"               }, "name": "Engine speed"},
-    {"id": "AVALONH_VSS_7E2",            "path": "Movement", "fmt": {"bix": 64,  "len": 8,  "max": 255,                                                   "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "AVALONH_ECT_7E2",            "path": "Engine",   "fmt": {"bix": 40,  "len": 8,  "max": 215,   "min": -40,                         "add": -40, "unit": "celsius"           }, "name": "Engine coolant temperature",         "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "AVALONH_RPM_7E2",            "path": "Movement", "fmt": {"bix": 48,  "len": 16, "max": 16383,                        "div": 4,                "unit": "rpm"               }, "name": "Engine speed",                       "suggestedMetric": "engineSpeed"},
+    {"id": "AVALONH_VSS_7E2",            "path": "Movement", "fmt": {"bix": 64,  "len": 8,  "max": 255,                                                   "unit": "kilometersPerHour" }, "name": "Vehicle speed",                      "suggestedMetric": "speed"},
     {"id": "AVALONH_ENG_RUN_TIME",       "path": "Engine",   "fmt": {"bix": 72,  "len": 16, "max": 65535,                                                 "unit": "seconds"           }, "name": "Engine run time"},
     {"id": "AVALONH_THROTTLE_POS",       "path": "Engine",   "fmt": {"bix": 88,  "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "Throttle position"},
     {"id": "AVALONH_ACCEL_PEDAL_POS_1",  "path": "Movement", "fmt": {"bix": 96,  "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "Accelerator pedal position 1"},
     {"id": "AVALONH_ACCEL_PEDAL_POS_2",  "path": "Movement", "fmt": {"bix": 104, "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "Accelerator pedal position 2"},
     {"id": "AVALONH_DTC_CLEAR_WARM_UP",  "path": "Engine",   "fmt": {"bix": 112, "len": 8,  "max": 255,                                                   "unit": "scalar"            }, "name": "Warm-up cycles since DTCs cleared"},
-    {"id": "AVALONH_DTC_CLEAR_RUN_DIST", "path": "Trips",    "fmt": {"bix": 120, "len": 16, "max": 65535,                                                 "unit": "kilometers"        }, "name": "Distance since DTCs cleared"},
+    {"id": "AVALONH_DTC_CLEAR_RUN_DIST", "path": "Trips",    "fmt": {"bix": 120, "len": 16, "max": 65535,                                                 "unit": "kilometers"        }, "name": "Distance since DTCs cleared",        "suggestedMetric": "distanceSinceDTCsCleared"},
     {"id": "AVALONH_DTC_CLEAR_MIN_RAW",  "path": "Engine",   "fmt": {"bix": 136, "len": 16, "max": 65535,                                                 "unit": "scalar"            }, "name": "Time since DTCs cleared, raw count"},
     {"id": "AVALONH_B",                  "path": "Engine",   "fmt": {"bix": 152, "len": 16, "max": 65.53,                        "div": 1000,             "unit": "volts"             }, "name": "Battery voltage"},
     {"id": "AVALONH_ST_CHG_ALL_BAT",     "path": "Battery",  "fmt": {"bix": 168, "len": 8,  "max": 100,               "mul": 20, "div": 51,               "unit": "percent"           }, "name": "State of charge"}
