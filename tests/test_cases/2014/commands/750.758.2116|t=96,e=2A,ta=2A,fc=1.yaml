@@ -10,10 +10,10 @@ test_cases:
     7582A10076116000000
     7582A21000000000000
 - expected_values:
-    AVALONH_TIRE_T_RR: 29
+    AVALONH_TIRE_T_RR: 11
   response: |-
     7582A10076116000000
-    7582A21450000000000
+    7582A21330000000000
 - expected_values:
     AVALONH_TIRE_T_RL: 13
   response: |-
